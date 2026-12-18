@@ -1,18 +1,33 @@
-# ittop-hotel-management-system
+# Ittop Hotel Management System
 
-Web-приложение для управления отелем: номера, бронирования,
-сезонные цены, услуги, инвентарь.
+Веб-приложение для управления небольшим отелем: номерной фонд, бронирования, сезонные цены, услуги и инвентарь.
 
-## Технологии
-- ASP.NET Core MVC (.NET 8)
-- Entity Framework Core (Code-First)
-- SQL Server LocalDB
-- ASP.NET Core Identity (Cookie-based)
-- Bootstrap 5
+## Стек технологий
 
-## Возможности
-- Регистрация / логин (Identity)
-- RBAC: Admin, Customer
-- Каталог номеров с услугами
-- Бронирование с проверкой пересечения дат
-- Админ-панель (номера, брони, инвентарь, сообщения)
+- **Backend:** ASP.NET Core MVC (.NET 8)
+- **ORM:** Entity Framework Core (Code-First)
+- **БД:** SQL Server LocalDB
+- **Аутентификация:** ASP.NET Core Identity (Cookie-based)
+- **Frontend:** Bootstrap 5, Razor Views
+
+## Документация
+
+- [Бизнес-требования (ТЗ от клиента)](docs/requirements.md)
+- [Техническое ТЗ](docs/technical-spec.md)
+- [Архитектура и модель данных](docs/architecture.md)
+
+## Быстрый старт
+
+```bash
+# Клонировать репозиторий
+git clone https://github.com/<your-username>/ittop-hotel-management-system.git
+cd ittop-hotel-management-system
+
+# Восстановить пакеты
+dotnet restore
+
+# Применить миграции (LocalDB должен быть установлен)
+dotnet ef database update
+
+# Запустить
+dotnet run

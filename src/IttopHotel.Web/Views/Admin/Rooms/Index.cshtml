@@ -1,0 +1,60 @@
+@model IReadOnlyList<RoomEditViewModel>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Номера";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">Номера</h1>
+    <a class="btn btn-primary" asp-controller="AdminRooms" asp-action="Create">Добавить номер</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">Номера отсутствуют.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Номер</th>
+                <th>Тип</th>
+                <th>Этаж</th>
+                <th>Статус</th>
+                <th>Действия</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var room in Model)
+            {
+                <tr>
+                    <td>@room.Id</td>
+                    <td>@room.Number</td>
+                    <td>@room.RoomTypeNameForDisplay</td>
+                    <td>@room.Floor</td>
+                    <td>
+                        @if (room.IsActive)
+                        {
+                            <span class="badge text-bg-success">Активен</span>
+                        }
+                        else
+                        {
+                            <span class="badge text-bg-secondary">Неактивен</span>
+                        }
+                    </td>
+                    <td>
+                        <div class="d-flex flex-wrap gap-1">
+                            <a class="btn btn-outline-info btn-sm" asp-controller="AdminRooms" asp-action="Details" asp-route-id="@room.Id">Детали</a>
+                            <a class="btn btn-outline-primary btn-sm" asp-controller="AdminRooms" asp-action="Edit" asp-route-id="@room.Id">Изменить</a>
+                            <a class="btn btn-outline-danger btn-sm" asp-controller="AdminRooms" asp-action="Delete" asp-route-id="@room.Id">Удалить</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

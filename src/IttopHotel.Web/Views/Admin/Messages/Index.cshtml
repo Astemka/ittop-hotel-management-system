@@ -1,0 +1,71 @@
+@model IReadOnlyList<AdminMessageViewModel>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Сообщения";
+    bool onlyUnread = ViewData["OnlyUnread"] as bool? ?? false;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="mb-0">Сообщения</h1>
+    <form method="get" asp-controller="AdminMessages" asp-action="Index" class="d-flex align-items-center gap-2">
+        <div class="form-check mb-0">
+            <input type="checkbox" id="onlyUnread" name="onlyUnread" value="true" class="form-check-input" checked="@onlyUnread" />
+            <label for="onlyUnread" class="form-check-label">Только непрочитанные</label>
+        </div>
+        <button type="submit" class="btn btn-outline-primary btn-sm">Показать</button>
+    </form>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">Сообщений нет.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Пользователь</th>
+                <th>Сообщение</th>
+                <th>Создано</th>
+                <th>Статус</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var message in Model)
+            {
+                <tr>
+                    <td>@message.Id</td>
+                    <td>
+                        <div>@message.UserFullName</div>
+                        <div class="text-muted small">@message.UserEmail</div>
+                    </td>
+                    <td style="white-space: pre-wrap;">@message.Text</td>
+                    <td>@message.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>
+                        @if (message.IsRead)
+                        {
+                            <span class="badge text-bg-success">Прочитано</span>
+                        }
+                        else
+                        {
+                            <span class="badge text-bg-warning">Новое</span>
+                        }
+                    </td>
+                    <td class="text-end">
+                        @if (!message.IsRead)
+                        {
+                            <form method="post" asp-controller="AdminMessages" asp-action="MarkAsRead" asp-route-id="@message.Id" asp-route-onlyUnread="@onlyUnread" asp-antiforgery="true" class="d-inline">
+                                <button type="submit" class="btn btn-outline-success btn-sm">Прочитано</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

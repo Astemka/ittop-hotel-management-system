@@ -1,0 +1,102 @@
+@model RoomEditViewModel
+<div asp-validation-summary="All" class="text-danger mb-3"></div>
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="Number" class="form-label"></label>
+        <input asp-for="Number" class="form-control" />
+        <span asp-validation-for="Number" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="RoomTypeId" class="form-label"></label>
+        <select asp-for="RoomTypeId" class="form-select">
+            <option value="">Выберите тип</option>
+            @foreach (var roomType in Model.RoomTypes)
+            {
+                <option value="@roomType.Id">@roomType.Name (@roomType.BasePrice.ToString("N2") ₽, до @roomType.BaseCapacity чел.)</option>
+            }
+        </select>
+        <span asp-validation-for="RoomTypeId" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Floor" class="form-label"></label>
+        <input asp-for="Floor" type="number" class="form-control" />
+        <span asp-validation-for="Floor" class="text-danger"></span>
+    </div>
+    <div class="col-md-8">
+        <label asp-for="ImageUrl" class="form-label"></label>
+        <input asp-for="ImageUrl" class="form-control" />
+        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <div class="form-check">
+            <input asp-for="IsActive" class="form-check-input" />
+            <label asp-for="IsActive" class="form-check-label"></label>
+        </div>
+    </div>
+</div>
+
+<h4 class="mt-4">Услуги</h4>
+@if (Model.AvailableServices.Count == 0)
+{
+    <p class="text-muted">Услуги ещё не созданы.</p>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-2">
+        @foreach (var service in Model.AvailableServices)
+        {
+            <div class="col">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="SelectedServiceIds" value="@service.Id" id="svc_@service.Id" checked="@Model.SelectedServiceIds.Contains(service.Id)" />
+                    <label class="form-check-label" for="svc_@service.Id">
+                        @service.Name (@service.Price.ToString("N2") ₽)
+                        @if (!service.IsActive)
+                        {
+                            <span class="badge text-bg-secondary">неактивна</span>
+                        }
+                    </label>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<h4 class="mt-4">Инвентарь</h4>
+@if (Model.Inventory.Count == 0)
+{
+    <p class="text-muted">Позиции инвентаря не созданы.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-sm align-middle">
+            <thead>
+            <tr>
+                <th>Позиция</th>
+                <th>Ед.</th>
+                <th style="width: 140px;">Количество</th>
+            </tr>
+            </thead>
+            <tbody>
+            @for (int i = 0; i < Model.Inventory.Count; i++)
+            {
+                <tr>
+                    <td>
+                        @Model.Inventory[i].Name
+                        <input type="hidden" asp-for="Inventory[i].InventoryItemId" />
+                    </td>
+                    <td>@Model.Inventory[i].Unit</td>
+                    <td>
+                        <input asp-for="Inventory[i].Quantity" type="number" min="0" max="1000" class="form-control form-control-sm" />
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

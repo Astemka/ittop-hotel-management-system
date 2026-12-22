@@ -1,0 +1,70 @@
+@model RoomEditViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = $"Номер {Model.Number}";
+    ViewData["Breadcrumb"] = $"Номера / {Model.Number}";
+}
+
+<h1 class="mb-3">Номер @Model.Number</h1>
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">ID</dt><dd class="col-sm-9">@Model.Id</dd>
+            <dt class="col-sm-3">Номер</dt><dd class="col-sm-9">@Model.Number</dd>
+            <dt class="col-sm-3">Тип</dt><dd class="col-sm-9">@Model.RoomTypeNameForDisplay</dd>
+            <dt class="col-sm-3">Этаж</dt><dd class="col-sm-9">@Model.Floor</dd>
+            <dt class="col-sm-3">Описание</dt><dd class="col-sm-9">@Model.Description</dd>
+            <dt class="col-sm-3">Изображение</dt><dd class="col-sm-9">@Model.ImageUrl</dd>
+            <dt class="col-sm-3">Статус</dt><dd class="col-sm-9">@(Model.IsActive ? "Активен" : "Неактивен")</dd>
+        </dl>
+    </div>
+</div>
+
+<h4>Услуги</h4>
+@{
+    var attachedServices = Model.AvailableServices.Where(service => Model.SelectedServiceIds.Contains(service.Id)).ToList();
+    var attachedInventory = Model.Inventory.Where(item => item.Quantity > 0).ToList();
+}
+@if (attachedServices.Count == 0)
+{
+    <p class="text-muted">Услуги не подключены.</p>
+}
+else
+{
+    <ul class="list-group mb-3">
+        @foreach (var service in attachedServices)
+        {
+            <li class="list-group-item">@service.Name — @service.Price.ToString("N2") ₽</li>
+        }
+    </ul>
+}
+
+<h4>Инвентарь</h4>
+@if (attachedInventory.Count == 0)
+{
+    <p class="text-muted">Инвентарь не указан.</p>
+}
+else
+{
+    <table class="table table-sm table-striped">
+        <thead>
+        <tr><th>Позиция</th><th>Количество</th><th>Ед.</th></tr>
+        </thead>
+        <tbody>
+        @foreach (var item in attachedInventory)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Quantity</td>
+                <td>@item.Unit</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+<div class="d-flex gap-2">
+    <a class="btn btn-primary" asp-controller="AdminRooms" asp-action="Edit" asp-route-id="@Model.Id">Изменить</a>
+    <a class="btn btn-outline-danger" asp-controller="AdminRooms" asp-action="Delete" asp-route-id="@Model.Id">Удалить</a>
+    <a class="btn btn-outline-secondary" asp-controller="AdminRooms" asp-action="Index">К списку</a>
+</div>

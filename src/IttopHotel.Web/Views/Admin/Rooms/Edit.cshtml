@@ -1,0 +1,15 @@
+@model RoomEditViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = $"Изменить номер {Model.Number}";
+    ViewData["Breadcrumb"] = $"Номера / Изменить {Model.Number}";
+}
+
+<h1 class="mb-3">Изменить номер @Model.Number</h1>
+<form asp-controller="AdminRooms" asp-action="Edit" asp-route-id="@Model.Id" method="post" asp-antiforgery="true" class="card card-body shadow-sm">
+    <partial name="_RoomForm" model="Model" />
+    <div class="mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a class="btn btn-outline-secondary" asp-controller="AdminRooms" asp-action="Index">Отмена</a>
+    </div>
+</form>

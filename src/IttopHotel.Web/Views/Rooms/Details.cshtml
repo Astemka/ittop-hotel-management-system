@@ -1,0 +1,187 @@
+@model RoomDetailsViewModel
+@{
+    ViewData["Title"] = $"Номер {Model.Number}";
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Главная</a></li>
+        <li class="breadcrumb-item"><a asp-controller="Rooms" asp-action="Index">Номера</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@Model.Number</li>
+    </ol>
+</nav>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" class="img-fluid rounded shadow-sm mb-3" alt="Номер @Model.Number" />
+        }
+        else
+        {
+            <div class="room-image-placeholder rounded mb-3">Фото номера @Model.Number</div>
+        }
+
+        <h1>@Model.RoomTypeName · номер @Model.Number</h1>
+        <p class="text-muted">Этаж @Model.Floor · до @Model.Capacity чел.</p>
+        <p>@Model.Description</p>
+        @if (!string.IsNullOrWhiteSpace(Model.TypeDescription))
+        {
+            <p class="text-muted">@Model.TypeDescription</p>
+        }
+        <p class="fs-5"><strong>Цена за ночь:</strong> @Model.BasePrice.ToString("N2") ₽</p>
+
+        <h3 class="mt-4">Услуги</h3>
+        @if (Model.Services.Count == 0)
+        {
+            <p class="text-muted">Дополнительные услуги не подключены.</p>
+        }
+        else
+        {
+            <ul class="list-group mb-4">
+                @foreach (var service in Model.Services)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>
+                            <strong>@service.Name</strong>
+                            @if (!string.IsNullOrWhiteSpace(service.Description))
+                            {
+                                <span class="text-muted">— @service.Description</span>
+                            }
+                        </span>
+                        <span class="badge text-bg-secondary">@service.Price.ToString("N2") ₽</span>
+                    </li>
+                }
+            </ul>
+        }
+
+        <h3>Инвентарь</h3>
+        @if (Model.Inventory.Count == 0)
+        {
+            <p class="text-muted">Информация об инвентаре отсутствует.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-sm table-striped">
+                    <thead>
+                    <tr>
+                        <th>Позиция</th>
+                        <th>Количество</th>
+                        <th>Ед.</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var item in Model.Inventory)
+                    {
+                        <tr>
+                            <td>@item.Name</td>
+                            <td>@item.Quantity</td>
+                            <td>@item.Unit</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card shadow-sm sticky-lg-top" style="top: 1rem;">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Забронировать номер</h4>
+            </div>
+            <div class="card-body">
+                @if (Model.CanBook)
+                {
+                    <form asp-controller="Bookings" asp-action="Create" method="post" asp-antiforgery="true" id="bookingForm">
+                        <input type="hidden" name="RoomId" value="@Model.Id" />
+                        <div class="mb-3">
+                            <label for="checkIn" class="form-label">Дата заезда</label>
+                            <input type="date" id="checkIn" name="CheckIn" class="form-control" value="@Model.BookingForm.CheckIn.ToString("yyyy-MM-dd")" required />
+                        </div>
+                        <div class="mb-3">
+                            <label for="checkOut" class="form-label">Дата выезда</label>
+                            <input type="date" id="checkOut" name="CheckOut" class="form-control" value="@Model.BookingForm.CheckOut.ToString("yyyy-MM-dd")" required />
+                        </div>
+                        <div class="mb-3">
+                            <label for="guestCount" class="form-label">Гостей</label>
+                            <input type="number" id="guestCount" name="GuestCount" class="form-control" value="@Model.BookingForm.GuestCount" min="1" max="20" required />
+                        </div>
+                        @if (Model.Services.Count > 0)
+                        {
+                            <div class="mb-3">
+                                <label class="form-label">Дополнительные услуги</label>
+                                @foreach (var service in Model.Services)
+                                {
+                                    <div class="form-check">
+                                        <input class="form-check-input service-checkbox" type="checkbox" name="SelectedServiceIds" value="@service.Id" id="service_@service.Id" />
+                                        <label class="form-check-label" for="service_@service.Id">
+                                            @service.Name (+@service.Price.ToString("N2") ₽)
+                                        </label>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        <div class="mb-3 border-top pt-3">
+                            <span>Предварительная стоимость:</span>
+                            <div class="booking-total"><span id="estimatedTotal">@Model.BookingForm.EstimatedTotal.ToString("N2")</span> ₽</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Забронировать</button>
+                    </form>
+                }
+                else if (Model.IsAuthenticated)
+                {
+                    <p class="mb-0">Бронирование доступно только клиентам. Войдите под учётной записью клиента.</p>
+                }
+                else
+                {
+                    <p>Чтобы забронировать номер, войдите в систему.</p>
+                    <a class="btn btn-primary w-100" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Details", "Rooms", new { id = Model.Id })">Войти</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @if (Model.CanBook)
+    {
+        <script>
+            (function () {
+                const roomId = @Model.Id;
+                const form = document.getElementById('bookingForm');
+                const checkIn = document.getElementById('checkIn');
+                const checkOut = document.getElementById('checkOut');
+                const totalEl = document.getElementById('estimatedTotal');
+                const checkboxes = Array.from(document.querySelectorAll('.service-checkbox'));
+
+                async function updateEstimate() {
+                    if (!checkIn.value || !checkOut.value) {
+                        return;
+                    }
+                    const selected = checkboxes.filter(c => c.checked).map(c => c.value).join(',');
+                    const params = new URLSearchParams({
+                        roomId: roomId,
+                        checkIn: checkIn.value,
+                        checkOut: checkOut.value,
+                        serviceIds: selected
+                    });
+                    try {
+                        const response = await fetch('/Bookings/Estimate?' + params.toString());
+                        if (!response.ok) {
+                            return;
+                        }
+                        const data = await response.json();
+                        totalEl.textContent = Number(data.total).toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                    } catch (e) {
+                        console.error(e);
+                    }
+                }
+
+                form.addEventListener('change', updateEstimate);
+                updateEstimate();
+            })();
+        </script>
+    }
+}

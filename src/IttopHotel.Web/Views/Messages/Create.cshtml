@@ -1,0 +1,23 @@
+@model MessageCreateViewModel
+@{
+    ViewData["Title"] = "Обратная связь";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <h1 class="mb-3">Обратная связь</h1>
+        <p class="text-muted">Опишите ваш вопрос или пожелание, и администратор отеля свяжется с вами.</p>
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+        <form asp-controller="Messages" asp-action="Create" method="post" asp-antiforgery="true" class="card card-body shadow-sm">
+            <div class="mb-3">
+                <label asp-for="Text" class="form-label"></label>
+                <textarea asp-for="Text" class="form-control" rows="6" maxlength="2000"></textarea>
+                <span asp-validation-for="Text" class="text-danger"></span>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Отправить</button>
+                <a class="btn btn-outline-secondary" asp-controller="Home" asp-action="Index">На главную</a>
+            </div>
+        </form>
+    </div>
+</div>

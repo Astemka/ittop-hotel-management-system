@@ -1,0 +1,69 @@
+@model IReadOnlyList<MyBookingViewModel>
+@{
+    ViewData["Title"] = "Мои брони";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">Мои брони</h1>
+    <a class="btn btn-primary" asp-controller="Rooms" asp-action="Index">Забронировать номер</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">У вас пока нет бронирований.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead>
+            <tr>
+                <th>№</th>
+                <th>Номер</th>
+                <th>Заезд</th>
+                <th>Выезд</th>
+                <th>Гостей</th>
+                <th>Стоимость</th>
+                <th>Статус</th>
+                <th>Создана</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var booking in Model)
+            {
+                <tr>
+                    <td>@booking.Id</td>
+                    <td>@booking.RoomNumber <span class="text-muted">(@booking.RoomTypeName)</span></td>
+                    <td>@booking.CheckIn.ToString("dd.MM.yyyy")</td>
+                    <td>@booking.CheckOut.ToString("dd.MM.yyyy")</td>
+                    <td>@booking.GuestCount</td>
+                    <td>@booking.TotalPrice.ToString("N2") ₽</td>
+                    <td>
+                        @{
+                            string badgeClass = booking.StatusId switch
+                            {
+                                1 => "text-bg-primary",
+                                2 => "text-bg-secondary",
+                                3 => "text-bg-info",
+                                4 => "text-bg-success",
+                                _ => "text-bg-light"
+                            };
+                        }
+                        <span class="badge @badgeClass">@booking.StatusName</span>
+                    </td>
+                    <td>@booking.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                    <td class="text-end">
+                        @if (booking.CanCancel)
+                        {
+                            <form method="post" asp-controller="Bookings" asp-action="Cancel" asp-route-id="@booking.Id" asp-antiforgery="true" class="d-inline" onsubmit="return confirm('Отменить бронирование?');">
+                                <button type="submit" class="btn btn-outline-danger btn-sm">Отменить</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

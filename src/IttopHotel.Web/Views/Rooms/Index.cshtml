@@ -1,0 +1,34 @@
+@model RoomCatalogViewModel
+@{
+    ViewData["Title"] = "Номера";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="mb-0">Наши номера</h1>
+    <form method="get" asp-controller="Rooms" asp-action="Index" class="d-flex gap-2">
+        <select name="type" class="form-select">
+            <option value="">Все типы</option>
+            @foreach (var roomType in Model.RoomTypes)
+            {
+                <option value="@roomType.Name" selected="@(string.Equals(Model.SelectedType, roomType.Name, StringComparison.OrdinalIgnoreCase))">@roomType.Name</option>
+            }
+        </select>
+        <button type="submit" class="btn btn-outline-primary">Фильтр</button>
+    </form>
+</div>
+
+@if (Model.Rooms.Count == 0)
+{
+    <div class="alert alert-info">Номера не найдены.</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @foreach (var room in Model.Rooms)
+        {
+            <div class="col">
+                <partial name="_RoomCard" model="room" />
+            </div>
+        }
+    </div>
+}

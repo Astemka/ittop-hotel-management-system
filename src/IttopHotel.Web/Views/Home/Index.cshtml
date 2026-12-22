@@ -1,0 +1,33 @@
+@model RoomCatalogViewModel
+@{
+    ViewData["Title"] = "Каталог номеров";
+}
+
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm border">
+    <div class="container-fluid py-3">
+        <h1 class="display-5 fw-bold">Добро пожаловать в IttopHotel</h1>
+        <p class="col-md-8 fs-4">Уютные номера, дополнительные услуги и удобное онлайн-бронирование.</p>
+        <a class="btn btn-primary btn-lg" asp-controller="Rooms" asp-action="Index">Все номера</a>
+        @if (User.IsInRole("Customer"))
+        {
+            <a class="btn btn-outline-secondary btn-lg" asp-controller="Bookings" asp-action="MyBookings">Мои брони</a>
+        }
+    </div>
+</div>
+
+<h2 class="mb-3">Наши номера</h2>
+@if (Model.Rooms.Count == 0)
+{
+    <div class="alert alert-info">Пока нет доступных номеров.</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @foreach (var room in Model.Rooms)
+        {
+            <div class="col">
+                <partial name="_RoomCard" model="room" />
+            </div>
+        }
+    </div>
+}

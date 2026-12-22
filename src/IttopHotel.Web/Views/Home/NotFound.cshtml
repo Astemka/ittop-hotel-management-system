@@ -1,0 +1,11 @@
+@{
+    ViewData["Title"] = "Страница не найдена";
+    var code = ViewData["StatusCode"] as int? ?? 404;
+}
+
+<div class="text-center py-5">
+    <h1 class="display-4">@code</h1>
+    <h2>@(code == 404 ? "Страница не найдена" : "Запрос не может быть выполнен")</h2>
+    <p class="text-muted">Возможно, страница была удалена или адрес введён неверно.</p>
+    <a class="btn btn-primary" asp-controller="Home" asp-action="Index">На главную</a>
+</div>

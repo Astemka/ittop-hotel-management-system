@@ -1,0 +1,41 @@
+@{
+    ViewData["Title"] = "О нас";
+}
+
+<h1>О отеле IttopHotel</h1>
+<p class="lead">IttopHotel — современный отель, предлагающий комфортабельные номера разных категорий и широкий спектр дополнительных услуг.</p>
+
+<div class="row g-4 mt-2">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Удобное расположение</h5>
+                <p class="card-text">Отель находится в центре города, рядом с основными достопримечательностями и транспортными узлами.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Комфорт и сервис</h5>
+                <p class="card-text">Просторные номера, бесплатный Wi-Fi, завтрак и парковка для гостей.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Онлайн-бронирование</h5>
+                <p class="card-text">Бронируйте номера в удобное время, выбирайте дополнительные услуги и управляйте своими бронями.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a class="btn btn-primary" asp-controller="Rooms" asp-action="Index">Выбрать номер</a>
+    @if (User.IsInRole("Customer"))
+    {
+        <a class="btn btn-outline-secondary" asp-controller="Messages" asp-action="Create">Написать нам</a>
+    }
+</div>

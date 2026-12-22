@@ -1,0 +1,44 @@
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #f8f9fa;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+footer {
+    flex-shrink: 0;
+}
+
+.room-card img {
+    height: 200px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.room-image-placeholder {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #e9ecef, #dee2e6);
+    color: #6c757d;
+    font-size: 1.1rem;
+}
+
+.admin-sidebar {
+    min-height: calc(100vh - 56px);
+}
+
+.admin-sidebar .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 0.25rem;
+}
+
+.booking-total {
+    font-size: 1.25rem;
+    font-weight: 600;
+}

@@ -1,0 +1,30 @@
+@model RoomListItemViewModel
+<div class="card room-card h-100 shadow-sm">
+    @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+    {
+        <img src="@Model.ImageUrl" class="card-img-top" alt="Номер @Model.Number" />
+    }
+    else
+    {
+        <div class="room-image-placeholder">Фото номера @Model.Number</div>
+    }
+    <div class="card-body d-flex flex-column">
+        <h5 class="card-title">@Model.RoomTypeName</h5>
+        <h6 class="card-subtitle mb-2 text-muted">Номер @Model.Number · этаж @Model.Floor</h6>
+        <p class="card-text">@Model.Description</p>
+        <ul class="list-unstyled small mb-3">
+            <li><strong>Вместимость:</strong> до @Model.Capacity чел.</li>
+            <li><strong>Цена за ночь:</strong> @Model.BasePrice.ToString("N2") ₽</li>
+        </ul>
+        @if (Model.Services.Count > 0)
+        {
+            <div class="mb-3 d-flex flex-wrap gap-1">
+                @foreach (var service in Model.Services)
+                {
+                    <span class="badge text-bg-light border">@service.Name</span>
+                }
+            </div>
+        }
+        <a class="btn btn-primary mt-auto" asp-controller="Rooms" asp-action="Details" asp-route-id="@Model.Id">Подробнее</a>
+    </div>
+</div>

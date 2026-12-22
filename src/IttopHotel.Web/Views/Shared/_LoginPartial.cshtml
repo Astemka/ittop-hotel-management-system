@@ -1,0 +1,18 @@
+@using System.Security.Claims
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+        <span class="navbar-text text-light">@User.FindFirstValue(ClaimTypes.Name)</span>
+        <form method="post" asp-controller="Account" asp-action="Logout" class="d-inline">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-outline-light btn-sm">Выйти</button>
+        </form>
+    </div>
+}
+else
+{
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+        <a class="btn btn-outline-light btn-sm" asp-controller="Account" asp-action="Login">Войти</a>
+        <a class="btn btn-warning btn-sm" asp-controller="Account" asp-action="Register">Регистрация</a>
+    </div>
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — Админка IttopHotel</title>
+    <link rel="stylesheet" href="~/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+<header>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" asp-area="" asp-controller="AdminBookings" asp-action="Index">IttopHotel · Админка</a>
+            <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#adminSidebar" aria-controls="adminSidebar" aria-expanded="false" aria-label="Переключить навигацию">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="d-none d-lg-flex align-items-center gap-3">
+                <a class="btn btn-outline-light btn-sm" asp-area="" asp-controller="Home" asp-action="Index">На сайт</a>
+                <partial name="_LoginPartial" />
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="container-fluid">
+    <div class="row">
+        <aside class="col-lg-2 d-lg-block collapse bg-dark text-white p-0 admin-sidebar" id="adminSidebar">
+            <div class="d-lg-none p-3 border-bottom border-secondary">
+                <a class="btn btn-outline-light btn-sm" asp-area="" asp-controller="Home" asp-action="Index">На сайт</a>
+                <partial name="_LoginPartial" />
+            </div>
+            <nav class="nav flex-column p-3 gap-1">
+                <a class="nav-link text-white" asp-area="" asp-controller="AdminRooms" asp-action="Index">Номера</a>
+                <a class="nav-link text-white" asp-area="" asp-controller="AdminBookings" asp-action="Index">Бронирования</a>
+                <a class="nav-link text-white" asp-area="" asp-controller="AdminServices" asp-action="Index">Услуги</a>
+                <a class="nav-link text-white" asp-area="" asp-controller="AdminSeasonalPrices" asp-action="Index">Сезонные цены</a>
+                <a class="nav-link text-white" asp-area="" asp-controller="AdminInventory" asp-action="Index">Инвентарь</a>
+                <a class="nav-link text-white" asp-area="" asp-controller="AdminMessages" asp-action="Index">Сообщения</a>
+            </nav>
+        </aside>
+
+        <main class="col-lg-10 py-4">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-area="" asp-controller="AdminBookings" asp-action="Index">Админка</a></li>
+                    @if (ViewData["Breadcrumb"] is string breadcrumb && !string.IsNullOrWhiteSpace(breadcrumb))
+                    {
+                        <li class="breadcrumb-item active" aria-current="page">@breadcrumb</li>
+                    }
+                    else
+                    {
+                        <li class="breadcrumb-item active" aria-current="page">@ViewData["Title"]</li>
+                    }
+                </ol>
+            </nav>
+
+            @if (TempData["Success"] is string successMessage && !string.IsNullOrWhiteSpace(successMessage))
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @successMessage
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Закрыть"></button>
+                </div>
+            }
+            @if (TempData["Error"] is string errorMessage && !string.IsNullOrWhiteSpace(errorMessage))
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @errorMessage
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Закрыть"></button>
+                </div>
+            }
+
+            @RenderBody()
+        </main>
+    </div>
+</div>
+
+<script src="~/js/bootstrap.bundle.min.js"></script>
+<partial name="_ValidationScriptsPartial" />
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

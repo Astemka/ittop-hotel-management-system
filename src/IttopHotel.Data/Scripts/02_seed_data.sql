@@ -41,16 +41,16 @@ IF NOT EXISTS (SELECT 1 FROM dbo.Rooms WHERE Number = N'201')
 
 -- Services
 IF NOT EXISTS (SELECT 1 FROM dbo.Services WHERE Name = N'Wi-Fi')
-    INSERT INTO dbo.Services (Name, Description, Price, IsActive) VALUES (N'Wi-Fi', N'Wireless internet', 0.00, 1);
-IF NOT EXISTS (SELECT 1 FROM dbo.Services WHERE Name = N'Breakfast')
-    INSERT INTO dbo.Services (Name, Description, Price, IsActive) VALUES (N'Breakfast', N'Breakfast buffet', 500.00, 1);
-IF NOT EXISTS (SELECT 1 FROM dbo.Services WHERE Name = N'Parking')
-    INSERT INTO dbo.Services (Name, Description, Price, IsActive) VALUES (N'Parking', N'Parking spot', 300.00, 1);
+    INSERT INTO dbo.Services (Name, Description, Price, IsActive) VALUES (N'Wi-Fi', N'Беспроводной интернет', 0.00, 1);
+IF NOT EXISTS (SELECT 1 FROM dbo.Services WHERE Name = N'Завтрак')
+    INSERT INTO dbo.Services (Name, Description, Price, IsActive) VALUES (N'Завтрак', N'Завтрак «шведский стол»', 500.00, 1);
+IF NOT EXISTS (SELECT 1 FROM dbo.Services WHERE Name = N'Парковка')
+    INSERT INTO dbo.Services (Name, Description, Price, IsActive) VALUES (N'Парковка', N'Парковочное место', 300.00, 1);
 
 -- Inventory items
-IF NOT EXISTS (SELECT 1 FROM dbo.InventoryItems WHERE Name = N'TV')
-    INSERT INTO dbo.InventoryItems (Name, Description, Unit) VALUES (N'TV', N'Television', N'pcs');
-IF NOT EXISTS (SELECT 1 FROM dbo.InventoryItems WHERE Name = N'Air Conditioner')
-    INSERT INTO dbo.InventoryItems (Name, Description, Unit) VALUES (N'Air Conditioner', N'Air conditioning unit', N'pcs');
-IF NOT EXISTS (SELECT 1 FROM dbo.InventoryItems WHERE Name = N'Mini-bar')
-    INSERT INTO dbo.InventoryItems (Name, Description, Unit) VALUES (N'Mini-bar', N'Mini bar fridge', N'pcs');
+IF NOT EXISTS (SELECT 1 FROM dbo.InventoryItems WHERE Name = N'Телевизор')
+    INSERT INTO dbo.InventoryItems (Name, Description, Unit) VALUES (N'Телевизор', N'Телевизор в номере', N'шт');
+IF NOT EXISTS (SELECT 1 FROM dbo.InventoryItems WHERE Name = N'Кондиционер')
+    INSERT INTO dbo.InventoryItems (Name, Description, Unit) VALUES (N'Кондиционер', N'Кондиционер в номере', N'шт');
+IF NOT EXISTS (SELECT 1 FROM dbo.InventoryItems WHERE Name = N'Мини-бар')
+    INSERT INTO dbo.InventoryItems (Name, Description, Unit) VALUES (N'Мини-бар', N'Мини-бар в номере', N'шт');

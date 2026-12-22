@@ -272,6 +272,32 @@ WHERE Id = @Id;";
         }
     }
 
+    public async Task UpdateStatusAsync(int bookingId, int statusId, CancellationToken cancellationToken = default)
+    {
+        const string sql = @"
+UPDATE dbo.Bookings
+SET StatusId = @StatusId, UpdatedAt = @UpdatedAt
+WHERE Id = @Id;";
+        try
+        {
+            await using SqlConnection connection = await _factory.CreateOpenAsync(cancellationToken).ConfigureAwait(false);
+            await using SqlCommand command = new SqlCommand(sql, connection);
+            command.Parameters.Add(new SqlParameter("@Id", SqlDbType.Int) { Value = bookingId });
+            command.Parameters.Add(new SqlParameter("@StatusId", SqlDbType.Int) { Value = statusId });
+            command.Parameters.Add(new SqlParameter("@UpdatedAt", SqlDbType.DateTime2) { Value = DateTime.UtcNow });
+            int affected = await command.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+            if (affected == 0)
+            {
+                throw new InvalidOperationException("Booking not found.");
+            }
+        }
+        catch (SqlException ex)
+        {
+            Console.Error.WriteLine(ex);
+            throw;
+        }
+    }
+
     private static async Task<bool> IsRoomAvailableInternalAsync(SqlConnection connection, SqlTransaction? transaction, int roomId, DateOnly checkIn, DateOnly checkOut, CancellationToken cancellationToken)
     {
         const string sql = @"

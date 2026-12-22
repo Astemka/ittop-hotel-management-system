@@ -11,4 +11,5 @@ public interface IInventoryRepository
     Task DeleteAsync(int id, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<RoomInventoryItem>> GetRoomInventoryAsync(int roomId, CancellationToken cancellationToken = default);
     Task SetRoomInventoryAsync(int roomId, int itemId, int quantity, CancellationToken cancellationToken = default);
+    Task RemoveRoomInventoryAsync(int roomId, int itemId, CancellationToken cancellationToken = default);
 }

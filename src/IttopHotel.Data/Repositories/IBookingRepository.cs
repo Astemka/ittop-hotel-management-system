@@ -10,4 +10,5 @@ public interface IBookingRepository
     Task<IReadOnlyList<Booking>> GetByUserAsync(int userId, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<Booking>> GetAllAsync(CancellationToken cancellationToken = default);
     Task CancelAsync(int bookingId, int userId, CancellationToken cancellationToken = default);
+    Task UpdateStatusAsync(int bookingId, int statusId, CancellationToken cancellationToken = default);
 }

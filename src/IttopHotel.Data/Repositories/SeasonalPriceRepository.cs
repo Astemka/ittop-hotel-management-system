@@ -38,6 +38,29 @@ SELECT CAST(SCOPE_IDENTITY() AS INT);";
         }
     }
 
+    public async Task<SeasonalPrice?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
+    {
+        const string sql = @"SELECT Id, RoomTypeId, StartDate, EndDate, Multiplier FROM dbo.SeasonalPrices WHERE Id = @Id;";
+        try
+        {
+            await using SqlConnection connection = await _factory.CreateOpenAsync(cancellationToken).ConfigureAwait(false);
+            await using SqlCommand command = new SqlCommand(sql, connection);
+            command.Parameters.Add(new SqlParameter("@Id", SqlDbType.Int) { Value = id });
+            await using SqlDataReader reader = await command.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
+            if (!await reader.ReadAsync(cancellationToken).ConfigureAwait(false))
+            {
+                return null;
+            }
+
+            return Map(reader);
+        }
+        catch (SqlException ex)
+        {
+            Console.Error.WriteLine(ex);
+            throw;
+        }
+    }
+
     public async Task<IReadOnlyList<SeasonalPrice>> GetAllAsync(CancellationToken cancellationToken = default)
     {
         const string sql = @"SELECT Id, RoomTypeId, StartDate, EndDate, Multiplier FROM dbo.SeasonalPrices ORDER BY Id;";
@@ -82,6 +105,51 @@ ORDER BY CASE WHEN RoomTypeId = @RoomTypeId THEN 0 ELSE 1 END, Id DESC;";
             }
 
             return Convert.ToDecimal(scalar);
+        }
+        catch (SqlException ex)
+        {
+            Console.Error.WriteLine(ex);
+            throw;
+        }
+    }
+
+    public async Task UpdateAsync(SeasonalPrice seasonalPrice, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(seasonalPrice);
+        const string sql = @"
+UPDATE dbo.SeasonalPrices
+SET RoomTypeId = @RoomTypeId,
+    StartDate = @StartDate,
+    EndDate = @EndDate,
+    Multiplier = @Multiplier
+WHERE Id = @Id;";
+        try
+        {
+            await using SqlConnection connection = await _factory.CreateOpenAsync(cancellationToken).ConfigureAwait(false);
+            await using SqlCommand command = new SqlCommand(sql, connection);
+            command.Parameters.Add(new SqlParameter("@Id", SqlDbType.Int) { Value = seasonalPrice.Id });
+            command.Parameters.Add(new SqlParameter("@RoomTypeId", SqlDbType.Int) { Value = (object?)seasonalPrice.RoomTypeId ?? DBNull.Value });
+            command.Parameters.Add(new SqlParameter("@StartDate", SqlDbType.Date) { Value = seasonalPrice.StartDate.ToDateTime(TimeOnly.MinValue) });
+            command.Parameters.Add(new SqlParameter("@EndDate", SqlDbType.Date) { Value = seasonalPrice.EndDate.ToDateTime(TimeOnly.MinValue) });
+            command.Parameters.Add(new SqlParameter("@Multiplier", SqlDbType.Decimal) { Precision = 5, Scale = 2, Value = seasonalPrice.Multiplier });
+            await command.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+        }
+        catch (SqlException ex)
+        {
+            Console.Error.WriteLine(ex);
+            throw;
+        }
+    }
+
+    public async Task DeleteAsync(int id, CancellationToken cancellationToken = default)
+    {
+        const string sql = @"DELETE FROM dbo.SeasonalPrices WHERE Id = @Id;";
+        try
+        {
+            await using SqlConnection connection = await _factory.CreateOpenAsync(cancellationToken).ConfigureAwait(false);
+            await using SqlCommand command = new SqlCommand(sql, connection);
+            command.Parameters.Add(new SqlParameter("@Id", SqlDbType.Int) { Value = id });
+            await command.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
         }
         catch (SqlException ex)
         {

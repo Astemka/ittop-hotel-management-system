@@ -4,7 +4,15 @@ namespace IttopHotel.Data;
 
 public sealed class DbConnectionFactory
 {
+    public const string DefaultConnectionString =
+        "Server=localhost,1433;Database=IttopHotel;User Id=sa;Password=YourStrong@Password123;TrustServerCertificate=True;";
+
     private readonly string _connectionString;
+
+    public DbConnectionFactory()
+        : this(DefaultConnectionString)
+    {
+    }
 
     public DbConnectionFactory(string connectionString)
     {
@@ -21,6 +29,21 @@ public sealed class DbConnectionFactory
     public SqlConnection Create()
     {
         return new SqlConnection(_connectionString);
+    }
+
+    public SqlConnection CreateOpen()
+    {
+        var connection = new SqlConnection(_connectionString);
+        try
+        {
+            connection.Open();
+            return connection;
+        }
+        catch
+        {
+            connection.Dispose();
+            throw;
+        }
     }
 
     public async Task<SqlConnection> CreateOpenAsync(CancellationToken cancellationToken = default)

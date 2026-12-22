@@ -184,6 +184,24 @@ END";
         }
     }
 
+    public async Task RemoveRoomInventoryAsync(int roomId, int itemId, CancellationToken cancellationToken = default)
+    {
+        const string sql = @"DELETE FROM dbo.RoomInventories WHERE RoomId = @RoomId AND InventoryItemId = @InventoryItemId;";
+        try
+        {
+            await using SqlConnection connection = await _factory.CreateOpenAsync(cancellationToken).ConfigureAwait(false);
+            await using SqlCommand command = new SqlCommand(sql, connection);
+            command.Parameters.Add(new SqlParameter("@RoomId", SqlDbType.Int) { Value = roomId });
+            command.Parameters.Add(new SqlParameter("@InventoryItemId", SqlDbType.Int) { Value = itemId });
+            await command.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+        }
+        catch (SqlException ex)
+        {
+            Console.Error.WriteLine(ex);
+            throw;
+        }
+    }
+
     private static InventoryItem Map(SqlDataReader reader)
     {
         return new InventoryItem

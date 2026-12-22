@@ -159,8 +159,8 @@ public class BookingRepositoryTests : IAsyncLifetime
         int userId = await CreateCustomerAsync("price@test.local");
         int roomId = await GetRoomIdByNumberAsync("101"); // Standard Double 3500.00
         decimal basePrice = await GetRoomBasePriceAsync(roomId);
-        int breakfastId = await GetServiceIdByNameAsync("Breakfast"); // 500
-        int parkingId = await GetServiceIdByNameAsync("Parking"); // 300
+        int breakfastId = await GetServiceIdByNameAsync("Завтрак"); // 500
+        int parkingId = await GetServiceIdByNameAsync("Парковка"); // 300
 
         // global seasonal multiplier 1.5 for the period
         await using (var connection = new SqlConnection(_cs))

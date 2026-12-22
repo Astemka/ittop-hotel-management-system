@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AssemblyName>IttopHotel.Run</AssemblyName>
+    <RootNamespace>IttopHotel.Run</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="tools/Launcher/*.cs" />
+    <ProjectReference Include="src/IttopHotel.Web/IttopHotel.Web.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+</Project>

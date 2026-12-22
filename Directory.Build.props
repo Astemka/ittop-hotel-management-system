@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <!--
+      The SourceLink git task shipped with the .NET 8 SDK cannot read repositories
+      that use the SHA-256 git object format (extensions.objectFormat=sha256).
+      Disabling source-control queries keeps `dotnet build` working in such repos;
+      it has no effect on compilation or on repositories using SHA-1.
+    -->
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+  </PropertyGroup>
+</Project>
